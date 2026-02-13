@@ -1,0 +1,32 @@
+# System Architecture
+
+The application follows a monolithic **Next.js** architecture, handling both the frontend user interface and backend API logic in a single repository.
+
+### High-Level Data Flow
+
+```mermaid
+graph TD
+    %% Nodes
+    User(("User "))
+    UI["Frontend UI "]
+    API["API Routes"]
+    Auth["Auth System "]
+    Scraper["Scraping Engine "]
+    DB[("SQLite Database")]
+    External["Competitor Sites "]
+
+    %% Flow
+    User -->|Interacts| UI
+    UI -->|Login/Register| Auth
+    Auth -->|Validates| DB
+    
+    UI -->|Request Scrape| API
+    API -->|Trigger| Scraper
+    Scraper -->|HTTP Request| External
+    External -->|Return HTML/JSON| Scraper
+    Scraper -->|Parse Data| API
+    API -->|Store Data| DB
+    
+    UI -->|Fetch History| API
+    API -->|Query| DB
+    DB -->|Return Data| UI
