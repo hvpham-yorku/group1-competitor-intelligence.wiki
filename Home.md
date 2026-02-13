@@ -30,5 +30,5 @@ By including merchant COGS (Cost of Goods Sold) and simulating demand elasticity
 ---
 
 ## Quick Links
-* [[System Architecture]]
+* [[Architecture Sketch]]
 * [[Development Setup]]
