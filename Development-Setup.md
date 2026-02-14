@@ -25,7 +25,7 @@ Once your tools are ready, follow these steps to set up the project locally.
 ### Step 1: Clone the Repository
 Open your terminal (PowerShell on Windows, Terminal on Mac) and run:
 ```bash
-git clone [https://github.com/hvpham-yorku/group1-competitor-intelligence.git](https://github.com/hvpham-yorku/group1-competitor-intelligence.git)
+git clone https://github.com/hvpham-yorku/group1-competitor-intelligence.git
 cd group1-competitor-intelligence
 ```
 
