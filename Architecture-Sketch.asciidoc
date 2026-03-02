@@ -9,7 +9,7 @@ flowchart TD
     %% The Three Main Layers
     subgraph Presentation["Presentation Layer"]
         UI["Next.js Pages & Components
-(Competitor Catalog, NextAuth)"]
+(ProductGrid, History, Login)"]
     end
 
     subgraph BusinessLogic["Business Logic Layer"]
