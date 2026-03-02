@@ -23,7 +23,7 @@ flowchart TD
     end
 
     %% The Database
-    DB[("DB\n(sqlite_database.db)")]
+    DB[("DB(sqlite_database.db)")]
 
     %% The Domain Objects
     subgraph Domain["Domain Objects"]
