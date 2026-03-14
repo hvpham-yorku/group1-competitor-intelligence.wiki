@@ -33,5 +33,5 @@ By including merchant COGS (Cost of Goods Sold) and simulating demand elasticity
 * [[Architecture Sketch]]
 * [[Development Setup]]
 * [[UML Diagram]]
-* [Iteration 2 (ITR2) Wiki Update]]
+* [[Iteration 2 (ITR2) Wiki Update]]
 * [[Detailed User Stories (ITR2)]]
