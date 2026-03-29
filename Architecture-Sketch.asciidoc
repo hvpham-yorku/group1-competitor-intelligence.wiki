@@ -6,46 +6,53 @@ The application follows a monolithic **Next.js** architecture, handling both the
 
 ```mermaid
 flowchart TD
-    %% The Three Main Layers
-    subgraph Presentation["Presentation Layer"]
-        UI["Next.js Pages & Components
-(ProductGrid, History, Login)"]
+    classDef whiteBox fill:#fff,stroke:#000,stroke-width:2px,color:#000
+    classDef blackBox fill:#222,stroke:#fff,stroke-width:1px,color:#fff
+    
+    subgraph PL [Presentation Layer]
+        UI["Next.js Pages & Components<br/>(ProductGrid, History, Login, Settings)"]:::blackBox
     end
-
-    subgraph BusinessLogic["Business Logic Layer"]
-        API["API Routes & Services
-(ScrapeEngine, Client, Auth)"]
+    class PL whiteBox
+    
+    subgraph BLL [Business Logic Layer]
+        API["API Routes & Services<br/>(ScrapeEngine, Client, Auth, EmailAlerts)"]:::blackBox
     end
-
-    subgraph Persistence["Persistence Layer"]
-        DAO["Data Access Objects
-(UserDAO, ScrapesDAO)"]
+    class BLL whiteBox
+    
+    subgraph PerL [Persistence Layer]
+        DAO["Data Access Objects<br/>(UserDAO, ScrapesDAO, TrackedStoresDAO)"]:::blackBox
     end
-
-    %% The Database
-    DB[("DB(sqlite_database.db)")]
-
-    %% The Domain Objects
-    subgraph Domain["Domain Objects"]
-        Models["TypeScript Interfaces
-(User, Product, PriceHistory)"]
+    class PerL whiteBox
+    
+    subgraph PythonL [Python RLM Engine]
+        PY["Python Scraper Subsystem<br/>(scripts.py, HTML Sanitizer)"]:::blackBox
     end
+    class PythonL whiteBox
 
-    %% Flows between the layers
-    Presentation -->|"Request object"| BusinessLogic
-    BusinessLogic -->|"Result (collection)"| Presentation
+    Domain["Domain Objects<br/><br/>TypeScript Interfaces<br/>(User, Product, PriceHistory)"]:::whiteBox
+    DB[("DB sqlite_database.db")]:::blackBox
+    External["External Websites &<br/>OpenRouter LLM API"]:::blackBox
 
-    BusinessLogic -->|"Request object"| Persistence
-    Persistence -->|"Result (collection)"| BusinessLogic
-
-    Persistence -->|"Specific DBMS Processing"| DB
-
-    %% Relationships to Domain Objects
-    Presentation -.->|"uses"| Domain
-    BusinessLogic -.->|"uses"| Domain
-    Persistence -.->|"uses"| Domain
-
-    %% Clean styling
-    classDef layerBox fill:#ffffff,stroke:#333,stroke-width:2px,color:#000;
-    class Presentation,BusinessLogic,Persistence,Domain layerBox;
+    %% Normal Data Flows
+    UI -->|"Request object"| API
+    API -->|"Result Collection"| UI
+    
+    DAO -->|"Specific DBMS Processing"| DB
+    
+    PY -->|"HTTP Requests / Prompts"| External
+    
+    %% Domain References
+    UI -.->|"uses"| Domain
+    API -.->|"uses"| Domain
+    DAO -.->|"uses"| Domain
+    
+    %% --- SEAMS ---
+    API -->|"SEAM 1: Data Access Boundary<br/>[trackedStores.unit.test.ts]"| DAO
+    DAO -->|"Result Collection"| API
+    
+    API -->|"SEAM 2: Scraper Integration<br/>[scheduledScraping.unit.test.ts]"| PY
+    PY -->|"Result Parsed JSON"| API
+    
+    %% Apply seam styling to specific links to make them pop out (Links are zero-indexed)
+    linkStyle 7,9 stroke:#ff3333,stroke-width:4px,stroke-dasharray: 5 5,color:#ff3333,font-weight:bold
 ```
